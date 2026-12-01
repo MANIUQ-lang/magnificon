@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odliczanie do Magnificon • 12.12.2026</title>
+    <title>Odliczanie do Magnificon Expo 2026 • 12.12.2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -19,15 +19,23 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     animation: {
-                        'blob': 'blob 10s infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 4.5s ease-in-out infinite',
+                        'float-delayed': 'float 5.2s ease-in-out 1.4s infinite',
+                        'float-badge': 'floatBadge 4s ease-in-out infinite',
+                        'twinkle': 'twinkle 3s ease-in-out infinite',
                     },
                     keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        floatBadge: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(2deg)' },
+                            '50%': { transform: 'translateY(-6px) rotate(-1deg)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.35', transform: 'scale(0.9)' },
+                            '50%': { opacity: '1', transform: 'scale(1.15)' },
                         }
                     }
                 }
@@ -35,39 +43,119 @@
         }
     </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-x-hidden relative selection:bg-pink-500 selection:text-white">
+<body class="bg-[#120b24] text-slate-100 min-h-screen flex flex-col items-center justify-between p-4 sm:p-6 overflow-x-hidden relative selection:bg-pink-500 selection:text-white">
 
-    <!-- Dekoracyjne tło z rozmytymi gradientami (klimat anime / japońskiego festiwalu: róż, fiolet, indygo) -->
+    <!-- Nastrojowe tło inspirowane japońską świątynią (brama Torii) i kwiatami wiśni (sakura) -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute top-1/4 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-pink-600/30 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
-        <div class="absolute top-1/3 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-purple-600/30 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
-        <div class="absolute -bottom-8 left-1/3 w-72 h-72 sm:w-96 sm:h-96 bg-indigo-600/25 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+        <!-- Głęboki fioletowo-różowy gradient nieba -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1f103d] via-[#2c154a] to-[#130a24]"></div>
+        
+        <!-- Poświata za bramą Torii -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-pink-500/25 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-purple-600/25 rounded-full filter blur-3xl"></div>
+        <div class="absolute top-1/3 right-10 w-80 h-80 bg-indigo-500/25 rounded-full filter blur-3xl"></div>
+
+        <!-- Rozmyta sylwetka japońskiej bramy Torii oraz gałęzi sakury w tle -->
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-35 blur-[2px]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="toriiGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9d174d" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#4c0519" stop-opacity="0.35"/>
+                </linearGradient>
+                <radialGradient id="sakuraCluster" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.65"/>
+                    <stop offset="60%" stop-color="#ec4899" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Brama Torii po lewej-środku (jak na projekcie) -->
+            <g transform="translate(220, 140)">
+                <!-- Górna belka Kasagi -->
+                <path d="M-30 45 Q240 85 510 45 L495 75 Q240 110 -15 75 Z" fill="url(#toriiGrad)"/>
+                <!-- Druga belka Nuki -->
+                <rect x="25" y="125" width="430" height="22" rx="4" fill="url(#toriiGrad)"/>
+                <!-- Środkowy łącznik Gakuzuka -->
+                <rect x="228" y="82" width="24" height="45" fill="url(#toriiGrad)"/>
+                <!-- Filary Hashira -->
+                <path d="M85 75 L65 620 L105 620 L118 75 Z" fill="url(#toriiGrad)"/>
+                <path d="M362 75 L375 620 L415 620 L395 75 Z" fill="url(#toriiGrad)"/>
+            </g>
+
+            <!-- Kwitnące gałęzie sakury -->
+            <circle cx="180" cy="140" r="240" fill="url(#sakuraCluster)"/>
+            <circle cx="1260" cy="180" r="260" fill="url(#sakuraCluster)"/>
+            <circle cx="1150" cy="760" r="220" fill="url(#sakuraCluster)"/>
+            <circle cx="240" cy="780" r="200" fill="url(#sakuraCluster)"/>
+        </svg>
+
+        <!-- Kontener na animowane spadające płatki sakury (generowane w JS) -->
+        <div id="sakuraContainer" class="absolute inset-0"></div>
     </div>
 
-    <!-- Główny kontener (Glassmorphism) -->
-    <main class="relative z-10 w-full max-w-4xl bg-white/[0.04] backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl shadow-black/50 transition-all duration-300">
-        
-        <!-- Nagłówek i edycja tytułu wydarzenia -->
-        <header class="text-center mb-8 sm:mb-12">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-400/25 text-pink-300 text-xs sm:text-sm font-medium mb-5 tracking-wide">
-                <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
-                <span>12 grudnia 2026 &bull; 00:00</span>
-            </div>
+    <!-- Pasek pomocniczy (możliwy do ukrycia) przypominający o plikach grafik na GitHubie -->
+    <div id="helperBanner" class="relative z-20 w-full max-w-5xl mb-3 px-4 py-2.5 rounded-2xl bg-slate-900/75 backdrop-blur-md border border-pink-400/30 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 shadow-lg">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+            <span>
+                Wskazówka: obok pliku <code class="text-pink-300 font-semibold">index.html</code> na GitHubie wgraj pliki <code class="text-pink-300 font-semibold">oguri.jpg</code>, <code class="text-pink-300 font-semibold">maomao.jpg</code> i <code class="text-pink-300 font-semibold">emilia.jpg</code> (lub kliknij dowolny obrazek, aby wczytać go z dysku w podglądzie).
+            </span>
+        </div>
+        <button id="closeHelperBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors shrink-0">
+            Ukryj
+        </button>
+    </div>
 
+    <!-- Główny obszar sceny -->
+    <main class="relative z-10 w-full max-w-6xl my-auto flex flex-col items-center">
+
+        <!-- Odznaka z Emilią i Puckiem w prawym górnym rogu (jak na makiecie) -->
+        <div class="w-full flex justify-end mb-2 sm:mb-0 sm:pr-4 md:pr-8">
+            <div 
+                class="relative group animate-float-badge cursor-pointer"
+                title="Kliknij, aby wybrać plik emilia.jpg z dysku"
+                onclick="document.getElementById('inputEmilia').click()"
+            >
+                <!-- Poświata za odznaką -->
+                <div class="absolute -inset-1.5 bg-gradient-to-tr from-pink-500 to-purple-400 rounded-2xl blur opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden border-2 border-purple-200/85 bg-slate-900/80 shadow-xl shadow-purple-950/60">
+                    <img 
+                        id="imgEmilia"
+                        src="emilia.jpg" 
+                        alt="Emilia i Puck" 
+                        class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        onerror="this.onerror=null; this.src='https://placehold.co/240x240/3b1d5e/f5d0fe?text=emilia.jpg';"
+                    >
+                    <!-- Subtelny napis przy najechaniu -->
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] font-semibold text-white text-center px-1">
+                        Zmień emilia.jpg
+                    </div>
+                </div>
+                <!-- Ozdobny ogonek dymka jak na projekcie -->
+                <div class="w-3.5 h-3.5 bg-purple-200/85 rotate-45 mx-auto -mt-2 rounded-xs"></div>
+                <input type="file" id="inputEmilia" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'imgEmilia')">
+            </div>
+        </div>
+
+        <!-- Nagłówek z tytułem głównym i edycją -->
+        <header class="text-center mb-6 sm:mb-8 -mt-2 sm:-mt-6 px-2">
             <!-- Tryb wyświetlania tytułu -->
-            <div id="titleDisplayContainer" class="group flex items-center justify-center gap-3 flex-wrap">
-                <h1 id="eventTitle" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-pink-100 to-purple-300 bg-clip-text text-transparent pb-1">
-                    Odliczanie do Magnificon
+            <div id="titleDisplayContainer" class="group inline-flex items-center justify-center gap-2.5 flex-wrap">
+                <h1 
+                    id="eventTitle" 
+                    style="text-shadow: 0 0 28px rgba(236, 72, 153, 0.75), 0 4px 14px rgba(17, 7, 36, 0.9);"
+                    class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-b from-white via-pink-100 to-purple-200 bg-clip-text text-transparent pb-1"
+                >
+                    Odliczanie do Magnificon Expo 2026
                 </h1>
                 <button 
                     id="editTitleBtn" 
                     type="button"
                     title="Zmień nazwę wydarzenia"
                     aria-label="Zmień nazwę wydarzenia"
-                    class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                    class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-pink-200/70 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pink-400"
                 >
-                    <!-- Ikona ołówka (SVG) -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
                         <path d="m15 5 4 4"/>
                     </svg>
@@ -80,20 +168,20 @@
                     type="text" 
                     id="titleInput" 
                     maxlength="60"
-                    placeholder="Wpisz nazwę swojego wydarzenia..."
-                    class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-pink-500/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-pink-500 text-center sm:text-left text-base sm:text-lg"
+                    placeholder="Wpisz nazwę wydarzenia..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-pink-500/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-pink-500 text-center sm:text-left text-base"
                 >
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
                     <button 
                         type="submit" 
-                        class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-pink-600/30"
+                        class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-pink-600/30"
                     >
                         Zapisz
                     </button>
                     <button 
                         type="button" 
                         id="cancelEditBtn"
-                        class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-300 font-medium text-sm transition-colors"
+                        class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-300 font-medium text-sm transition-colors"
                     >
                         Anuluj
                     </button>
@@ -101,121 +189,247 @@
             </form>
         </header>
 
-        <!-- Siatka licznika czasu -->
-        <section id="countdownGrid" aria-label="Pozostały czas" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            
-            <!-- Karta: DNI -->
-            <div class="bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-inner relative overflow-hidden group hover:border-pink-500/40 transition-colors duration-300">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-400/50 to-transparent"></div>
-                <span id="days" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight text-white transition-transform duration-300">
-                    00
-                </span>
-                <span id="daysLabel" class="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-pink-300/80">
-                    Dni
-                </span>
+        <!-- Główny układ: Oguri Cap (lewo) + Centralna karta ze szkła + Maomao (prawo) -->
+        <div class="w-full flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-4 xl:gap-6 relative">
+
+            <!-- LEWA POSTAĆ: Pluszowa Oguri Cap (oguri.jpg) -->
+            <div 
+                class="order-2 lg:order-1 relative group animate-float-slow cursor-pointer shrink-0 lg:-mr-6 z-20"
+                title="Kliknij, aby wybrać plik oguri.jpg z dysku"
+                onclick="document.getElementById('inputOguri').click()"
+            >
+                <!-- Różowo-błękitna poświata -->
+                <div class="absolute -inset-2 bg-gradient-to-tr from-blue-400/35 via-pink-400/35 to-purple-400/35 rounded-3xl blur-xl group-hover:opacity-90 transition-opacity"></div>
+                
+                <div class="relative w-44 h-52 sm:w-52 sm:h-60 md:w-56 md:h-64 rounded-3xl overflow-hidden border-2 border-white/25 bg-white/95 shadow-2xl shadow-black/60 transition-transform duration-300 group-hover:scale-[1.03]">
+                    <img 
+                        id="imgOguri"
+                        src="oguri.jpg" 
+                        alt="Oguri Cap" 
+                        class="w-full h-full object-contain p-1.5"
+                        onerror="this.onerror=null; this.src='https://placehold.co/320x380/2e1a47/f9a8d4?text=oguri.jpg';"
+                    >
+                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs font-semibold text-white text-center px-3">
+                        Kliknij, aby wgrać oguri.jpg
+                    </div>
+                </div>
+                <input type="file" id="inputOguri" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'imgOguri')">
             </div>
 
-            <!-- Karta: GODZINY -->
-            <div class="bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-inner relative overflow-hidden group hover:border-purple-500/40 transition-colors duration-300">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-400/50 to-transparent"></div>
-                <span id="hours" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight text-white transition-transform duration-300">
-                    00
-                </span>
-                <span id="hoursLabel" class="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-purple-300/80">
-                    Godziny
-                </span>
+            <!-- ŚRODEK: Centralna karta licznika (Glassmorphism) -->
+            <div class="order-1 lg:order-2 w-full max-w-2xl bg-[#1a1130]/75 backdrop-blur-2xl border border-white/15 rounded-[2rem] p-6 sm:p-8 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.65)] relative z-10">
+                <!-- Górny świetlisty refleks -->
+                <div class="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-pink-300/60 to-transparent"></div>
+
+                <!-- Nagłówek karty -->
+                <p class="text-center text-sm sm:text-base font-medium text-pink-100/90 tracking-wide mb-5">
+                    Odliczanie do wydarzenia
+                </p>
+
+                <!-- Siatka zegara z dwukropkami (jak na projekcie) -->
+                <section id="countdownGrid" aria-label="Pozostały czas" class="flex items-center justify-center gap-1.5 sm:gap-3">
+                    
+                    <!-- DNI -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-950/70 border border-white/15 rounded-2xl px-3 py-3.5 sm:px-5 sm:py-5 min-w-[68px] sm:min-w-[96px] md:min-w-[112px] flex items-center justify-center shadow-inner relative overflow-hidden">
+                            <div class="absolute inset-x-0 top-1/2 h-px bg-white/5"></div>
+                            <span id="days" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight text-white">
+                                00
+                            </span>
+                        </div>
+                        <span id="daysLabel" class="mt-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-pink-200/80">
+                            Dni
+                        </span>
+                    </div>
+
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-bold text-pink-300/70 -mt-6 select-none">:</span>
+
+                    <!-- GODZINY -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-950/70 border border-white/15 rounded-2xl px-3 py-3.5 sm:px-5 sm:py-5 min-w-[68px] sm:min-w-[96px] md:min-w-[112px] flex items-center justify-center shadow-inner relative overflow-hidden">
+                            <div class="absolute inset-x-0 top-1/2 h-px bg-white/5"></div>
+                            <span id="hours" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight text-white">
+                                00
+                            </span>
+                        </div>
+                        <span id="hoursLabel" class="mt-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-purple-200/80">
+                            Godziny
+                        </span>
+                    </div>
+
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-bold text-pink-300/70 -mt-6 select-none">:</span>
+
+                    <!-- MINUTY -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-950/70 border border-white/15 rounded-2xl px-3 py-3.5 sm:px-5 sm:py-5 min-w-[68px] sm:min-w-[96px] md:min-w-[112px] flex items-center justify-center shadow-inner relative overflow-hidden">
+                            <div class="absolute inset-x-0 top-1/2 h-px bg-white/5"></div>
+                            <span id="minutes" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight text-white">
+                                00
+                            </span>
+                        </div>
+                        <span id="minutesLabel" class="mt-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-indigo-200/80">
+                            Minuty
+                        </span>
+                    </div>
+
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-bold text-pink-300/70 -mt-6 select-none">:</span>
+
+                    <!-- SEKUNDY -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-950/70 border border-pink-400/35 rounded-2xl px-3 py-3.5 sm:px-5 sm:py-5 min-w-[68px] sm:min-w-[96px] md:min-w-[112px] flex items-center justify-center shadow-lg shadow-pink-950/40 relative overflow-hidden">
+                            <div class="absolute inset-x-0 top-1/2 h-px bg-white/5"></div>
+                            <span id="seconds" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight bg-gradient-to-b from-white via-pink-100 to-pink-300 bg-clip-text text-transparent">
+                                00
+                            </span>
+                        </div>
+                        <span id="secondsLabel" class="mt-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-pink-300">
+                            Sekundy
+                        </span>
+                    </div>
+
+                </section>
+
+                <!-- Komunikat po zakończeniu odliczania (ukryty do 12.12.2026) -->
+                <section id="finishedMessage" class="hidden text-center py-6 px-4 rounded-2xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 border border-pink-400/30">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                        Magnificon Expo 2026 już trwa!
+                    </h2>
+                    <p class="text-pink-100/85 text-sm sm:text-base">
+                        Nadszedł 12 grudnia 2026 roku! Baw się świetnie na konwencie!
+                    </p>
+                </section>
+
+                <!-- Wyraźna data docelowa poniżej zegara (jak na makiecie) -->
+                <div class="mt-6 text-center">
+                    <span class="text-2xl sm:text-3xl font-extrabold tracking-widest text-white drop-shadow">
+                        12.12.2026
+                    </span>
+                </div>
             </div>
 
-            <!-- Karta: MINUTY -->
-            <div class="bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-inner relative overflow-hidden group hover:border-indigo-500/40 transition-colors duration-300">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent"></div>
-                <span id="minutes" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight text-white transition-transform duration-300">
-                    00
-                </span>
-                <span id="minutesLabel" class="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300/80">
-                    Minuty
-                </span>
+            <!-- PRAWA POSTAĆ: Maomao (maomao.jpg) -->
+            <div 
+                class="order-3 relative group animate-float-delayed cursor-pointer shrink-0 lg:-ml-6 z-20"
+                title="Kliknij, aby wybrać plik maomao.jpg z dysku"
+                onclick="document.getElementById('inputMaomao').click()"
+            >
+                <!-- Magiczna szmaragdowo-różowa poświata -->
+                <div class="absolute -inset-2 bg-gradient-to-tr from-emerald-400/40 via-pink-400/35 to-purple-500/40 rounded-3xl blur-xl group-hover:opacity-95 transition-opacity"></div>
+                
+                <!-- Magiczne iskierki wokół Maomao -->
+                <span class="absolute -top-2 -left-2 text-pink-300 text-lg animate-twinkle pointer-events-none select-none">&#10022;</span>
+                <span class="absolute bottom-4 -right-3 text-emerald-300 text-base animate-twinkle pointer-events-none select-none" style="animation-delay: 1.2s;">&#10022;</span>
+
+                <div class="relative w-44 h-52 sm:w-52 sm:h-60 md:w-56 md:h-64 rounded-3xl overflow-hidden border-2 border-pink-200/35 bg-slate-900/85 shadow-2xl shadow-black/60 transition-transform duration-300 group-hover:scale-[1.03]">
+                    <img 
+                        id="imgMaomao"
+                        src="maomao.jpg" 
+                        alt="Maomao" 
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.onerror=null; this.src='https://placehold.co/320x380/13382c/6ee7b7?text=maomao.jpg';"
+                    >
+                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs font-semibold text-white text-center px-3">
+                        Kliknij, aby wgrać maomao.jpg
+                    </div>
+                </div>
+                <input type="file" id="inputMaomao" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'imgMaomao')">
             </div>
 
-            <!-- Karta: SEKUNDY -->
-            <div class="bg-slate-900/60 backdrop-blur-md border border-pink-500/30 rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-lg shadow-pink-950/30 relative overflow-hidden group">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent"></div>
-                <span id="seconds" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight bg-gradient-to-b from-white via-pink-100 to-pink-300 bg-clip-text text-transparent transition-all duration-200 ease-out">
-                    00
-                </span>
-                <span id="secondsLabel" class="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-pink-300">
-                    Sekundy
-                </span>
-            </div>
+        </div>
 
-        </section>
-
-        <!-- Komunikat po zakończeniu odliczania (ukryty do czasu osiągnięcia daty docelowej) -->
-        <section id="finishedMessage" class="hidden text-center py-8 px-4 rounded-2xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 border border-pink-400/30">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pink-500/20 text-pink-300 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5.8 11.3 2 22l10.7-3.79"/>
-                    <path d="M4 3h.01"/>
-                    <path d="M22 8h.01"/>
-                    <path d="M15 2h.01"/>
-                    <path d="M22 20h.01"/>
-                    <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
-                    <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/>
-                    <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/>
-                    <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>
+        <!-- Świetlisty zaokrąglony przycisk prowadzący do oficjalnej strony Magnificon -->
+        <div class="mt-8 sm:mt-10 flex flex-col items-center gap-3">
+            <a 
+                href="https://www.magnificonexpo.com/event-details/magnificon-expo-2026" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="group relative inline-flex items-center gap-2.5 px-8 py-3.5 sm:px-10 sm:py-4 rounded-full bg-gradient-to-r from-pink-100 via-white to-purple-100 text-[#2a1242] font-extrabold text-sm sm:text-base tracking-wide shadow-[0_0_30px_rgba(244,114,182,0.55)] hover:shadow-[0_0_42px_rgba(244,114,182,0.85)] border-2 border-purple-300/80 transition-all duration-300 hover:scale-105 active:scale-95"
+            >
+                <span>Oficjalna strona Magnificon</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-purple-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
                 </svg>
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">
-                Magnificon wystartował!
-            </h2>
-            <p class="text-slate-300 text-base sm:text-lg max-w-md mx-auto">
-                Nadszedł 12 grudnia 2026 roku! Czas zanurzyć się w świecie japońskiej popkultury i świetnej zabawy!
-            </p>
-        </section>
+            </a>
 
-        <!-- Stopka z informacją o strefie czasowej oraz linkiem do strony festiwalu -->
-        <footer class="mt-8 sm:mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <div class="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
-                </svg>
-                <span id="localTimeInfo">Czas lokalny przeglądarki</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <button 
-                    id="resetTitleBtn" 
-                    type="button"
-                    class="hidden text-slate-400 hover:text-pink-300 underline underline-offset-4 transition-colors"
-                >
-                    Przywróć domyślny tytuł
-                </button>
-                <a 
-                    href="https://www.magnificonexpo.com/event-details/magnificon-expo-2026" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-pink-300 hover:text-pink-200 font-medium transition-colors"
-                >
-                    <span>Oficjalna strona Magnificon</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        <polyline points="15 3 21 3 21 9"/>
-                        <line x1="10" y1="14" x2="21" y2="3"/>
-                    </svg>
-                </a>
-            </div>
-        </footer>
+            <button 
+                id="resetTitleBtn" 
+                type="button"
+                class="hidden text-xs text-pink-200/75 hover:text-white underline underline-offset-4 transition-colors"
+            >
+                Przywróć domyślny tytuł
+            </button>
+        </div>
+
     </main>
 
+    <!-- Dolny pasek (jak na makiecie) -->
+    <footer class="relative z-10 w-full max-w-6xl mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-200/75">
+        <div class="flex items-center gap-2 font-semibold text-white/90">
+            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-pink-500 to-purple-500 inline-flex items-center justify-center text-[10px] font-bold text-white">M</span>
+            <span>Magnificon Expo 2026</span>
+        </div>
+        <div id="localTimeInfo" class="text-purple-200/70">
+            Czas lokalny przeglądarki
+        </div>
+    </footer>
+
+    <!-- Style dla spadających płatków sakury -->
+    <style>
+        @keyframes fallSakura {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(110vh) translateX(80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .sakura-petal {
+            position: absolute;
+            top: -5%;
+            background: radial-gradient(circle at 30% 30%, #ffe4e6, #f472b6);
+            border-radius: 150% 0 150% 0;
+            pointer-events: none;
+            animation-name: fallSakura;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            box-shadow: 0 0 8px rgba(244, 114, 182, 0.45);
+        }
+    </style>
+
     <script>
+        /**
+         * Podgląd lokalnego pliku z dysku po kliknięciu w dowolną z grafik
+         */
+        function previewLocalImage(input, imgId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const imgEl = document.getElementById(imgId);
+                    if (imgEl) {
+                        imgEl.src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             // Docelowa data: 12 grudnia 2026, godzina 00:00:00 czasu lokalnego
-            // Miesiące w JavaScript indeksowane są od 0 (11 = grudzień)
             const TARGET_DATE = new Date(2026, 11, 12, 0, 0, 0).getTime();
-            const DEFAULT_TITLE = 'Odliczanie do Magnificon';
-            const STORAGE_KEY = 'countdown_magnificon_2026';
+            const DEFAULT_TITLE = 'Odliczanie do Magnificon Expo 2026';
+            const STORAGE_KEY = 'countdown_magnificon_expo_2026';
 
-            // Referencje do elementów DOM licznika
+            // Elementy DOM licznika
             const daysEl = document.getElementById('days');
             const hoursEl = document.getElementById('hours');
             const minutesEl = document.getElementById('minutes');
@@ -230,7 +444,7 @@
             const finishedMessageEl = document.getElementById('finishedMessage');
             const localTimeInfoEl = document.getElementById('localTimeInfo');
 
-            // Referencje do elementów edycji tytułu
+            // Elementy edycji tytułu oraz paska wskazówki
             const eventTitleEl = document.getElementById('eventTitle');
             const titleDisplayContainer = document.getElementById('titleDisplayContainer');
             const editTitleBtn = document.getElementById('editTitleBtn');
@@ -238,26 +452,44 @@
             const titleInput = document.getElementById('titleInput');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
             const resetTitleBtn = document.getElementById('resetTitleBtn');
+            const helperBanner = document.getElementById('helperBanner');
+            const closeHelperBtn = document.getElementById('closeHelperBtn');
 
             let countdownInterval = null;
 
-            // Wyświetlenie strefy czasowej użytkownika w stopce
+            // Ukrywanie paska wskazówki o plikach
+            if (closeHelperBtn && helperBanner) {
+                closeHelperBtn.addEventListener('click', () => {
+                    helperBanner.classList.add('hidden');
+                });
+            }
+
+            // Generowanie animowanych płatków sakury w tle
+            const sakuraContainer = document.getElementById('sakuraContainer');
+            if (sakuraContainer) {
+                const petalCount = 22;
+                for (let i = 0; i < petalCount; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'sakura-petal';
+                    const size = Math.random() * 10 + 8;
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size * 0.75}px`;
+                    petal.style.left = `${Math.random() * 100}%`;
+                    petal.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                    petal.style.animationDelay = `${Math.random() * 10}s`;
+                    sakuraContainer.appendChild(petal);
+                }
+            }
+
+            // Strefa czasowa użytkownika w stopce
             try {
                 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
                 if (timeZone && localTimeInfoEl) {
                     localTimeInfoEl.textContent = `Strefa czasowa: ${timeZone}`;
                 }
-            } catch (e) {
-                // Zachowaj domyślny tekst w razie błędu
-            }
+            } catch (e) {}
 
-            /**
-             * Funkcja odmieniająca polskie rzeczowniki dla jednostek czasu
-             * @param {number} count - Liczba jednostek
-             * @param {string} singular - Forma pojedyncza (np. "Dzień", "Sekunda")
-             * @param {string} pluralFew - Forma mnoga dla 2-4 (np. "Dni", "Sekundy")
-             * @param {string} pluralMany - Forma mnoga dla 0, 5+ (np. "Dni", "Sekund")
-             */
+            // Odmiana polskich rzeczowników
             function getPolishPlural(count, singular, pluralFew, pluralMany) {
                 if (count === 1) return singular;
                 const mod10 = count % 10;
@@ -268,21 +500,15 @@
                 return pluralMany;
             }
 
-            /**
-             * Formatuje liczbę z wiodącym zerem (np. 5 -> "05")
-             */
             function padZero(num) {
                 return String(num).padStart(2, '0');
             }
 
-            /**
-             * Główna funkcja aktualizująca stan odliczania
-             */
+            // Aktualizacja odliczania co sekundę
             function updateCountdown() {
                 const now = Date.now();
                 const distance = TARGET_DATE - now;
 
-                // Jeśli czas dobiegł końca
                 if (distance <= 0) {
                     if (countdownInterval) clearInterval(countdownInterval);
                     countdownGridEl.classList.add('hidden');
@@ -290,7 +516,6 @@
                     return;
                 }
 
-                // Obliczenia jednostek czasu
                 const msInSecond = 1000;
                 const msInMinute = msInSecond * 60;
                 const msInHour = msInMinute * 60;
@@ -301,20 +526,18 @@
                 const minutes = Math.floor((distance % msInHour) / msInMinute);
                 const seconds = Math.floor((distance % msInMinute) / msInSecond);
 
-                // Aktualizacja wartości w DOM
                 daysEl.textContent = days < 100 ? padZero(days) : String(days);
                 hoursEl.textContent = padZero(hours);
                 minutesEl.textContent = padZero(minutes);
                 secondsEl.textContent = padZero(seconds);
 
-                // Aktualizacja odmiany etykiet
                 daysLabelEl.textContent = getPolishPlural(days, 'Dzień', 'Dni', 'Dni');
                 hoursLabelEl.textContent = getPolishPlural(hours, 'Godzina', 'Godziny', 'Godzin');
                 minutesLabelEl.textContent = getPolishPlural(minutes, 'Minuta', 'Minuty', 'Minut');
                 secondsLabelEl.textContent = getPolishPlural(seconds, 'Sekunda', 'Sekundy', 'Sekund');
             }
 
-            // --- Obsługa personalizacji tytułu wydarzenia ---
+            // Edycja nazwy wydarzenia
             function loadSavedTitle() {
                 try {
                     const saved = localStorage.getItem(STORAGE_KEY);
@@ -324,9 +547,7 @@
                             resetTitleBtn.classList.remove('hidden');
                         }
                     }
-                } catch (e) {
-                    // Ignoruj błędy dostępu do localStorage
-                }
+                } catch (e) {}
             }
 
             function openTitleEditor() {
@@ -371,7 +592,6 @@
                 } catch (err) {}
             });
 
-            // Inicjalizacja aplikacji natychmiast po załadowaniu
             loadSavedTitle();
             updateCountdown();
             countdownInterval = setInterval(updateCountdown, 1000);
